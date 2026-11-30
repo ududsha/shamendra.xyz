@@ -4,7 +4,7 @@ export const metadata: Metadata = {
 	metadataBase: new URL("https://shamendra.xyz"),
 	title: "Siri Shamendra",
 	description:
-		"Software architect, engineering leader, entrepreneur and author. Shipping fast, running lean.",
+		"Siri Shamendra designs software, leads engineering teams, starts things and writes books.",
 	openGraph: {
 		title: "Siri Shamendra",
 		description:

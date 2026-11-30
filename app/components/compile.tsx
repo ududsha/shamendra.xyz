@@ -46,15 +46,15 @@ function Arch() {
 }
 
 const PANELS: [string, string, string, JSX.Element][] = [
-	["Design", "Architect", "I design software architectures: clear boundaries, honest data flows and failure modes thought through before the first commit.", <Arch key="a" />],
-	["Lead", "Leader", "I lead engineering teams. Clear direction, fast decisions, short feedback loops: I set the formation and let people play.",
+	["Design", "Architect", "I design software architectures. I try to keep the boundaries clear and think about how things can fail before they are built.", <Arch key="a" />],
+	["Lead", "Leader", "I lead engineering teams. I try to give clear direction, keep feedback loops short and leave people room to do their best work.",
 		<div className="grid" data-grid key="g">{Array.from({ length: 48 }, (_, i) => <i key={i} />)}</div>],
-	["Code", "Engineer", "Still hands-on. Typed, tested, observable code, with AI tools where they genuinely help.", <pre className="code" data-typer key="c" />],
-	["Build", "Entrepreneur", "Founding and growing products from a blank page to paying users, one honest metric at a time.",
+	["Code", "Engineer", "I still write code most weeks, mostly TypeScript and Python, and use AI tools where they are useful.", <pre className="code" data-typer key="c" />],
+	["Build", "Entrepreneur", "I like starting things: finding a real problem, building the smallest useful version and improving it from there.",
 		<svg className="full" viewBox="0 0 400 220" preserveAspectRatio="none" key="m"><path data-mass fill="currentColor" /></svg>],
-	["Write", "Author", "I write books, most recently The Draft Method. Writing forces clarity: it shows me what I really know.",
+	["Write", "Author", "I write books. The latest is The Draft Method. Writing helps me work out what I actually think.",
 		<div className="bookw" key="b"><div className="book"><small>Siri Shamendra</small><b>The<br />Draft<br />Method</b><small>A book</small></div></div>],
-	["Play", "Badminton", "On court most weeks. Position early and the hard shot gets easy, in software and in a rally.",
+	["Play", "Badminton", "I play badminton most weeks. It is my favourite way to switch off.",
 		<svg className="full" viewBox="0 0 400 220" key="s">
 			<line x1="0" y1="200" x2="400" y2="200" stroke="currentColor" strokeWidth="2" />
 			<rect x="198" y="110" width="4" height="90" fill="currentColor" />
@@ -266,8 +266,8 @@ export function Compile({ fontClass }: { fontClass: string }) {
 					<span className="ln">{letters("Shamendra")}</span>
 				</h1>
 				<div className="sub">
-					<p className="is">Siri is <span className="role" data-role>{ROLES[0]}</span>,<br />shipping fast, running lean.</p>
-					<p className="about">Software architect, engineering leader, entrepreneur and author. I help teams ship fast and make systems efficient.</p>
+					<p className="is">Siri is <span className="role" data-role>{ROLES[0]}</span>,<br />who likes to ship often and keep things simple.</p>
+					<p className="about">I design software, lead engineering teams, start things and write books. I care about shipping steadily and keeping systems simple.</p>
 				</div>
 			</header>
 
