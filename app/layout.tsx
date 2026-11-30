@@ -6,15 +6,16 @@ import { Analytics } from "./components/analytics";
 
 export const metadata: Metadata = {
   title: {
-    default: "shamendra.xyz",
+    default: "Siri Shamendra",
     template: "%s | shamendra.xyz",
   },
-  description: "Building the modern web!",
+  description:
+    "Software architect, engineering leader, entrepreneur and author. Shipping fast, running lean.",
   openGraph: {
-    title: "shamendra.xyz",
+    title: "Siri Shamendra",
     description:
-      "Co-founder of unkey.dev and founder of planetfall.io",
-    url: "https:/www.shamendra.xyz",
+      "Software architect, engineering leader, entrepreneur and author of The Draft Method.",
+    url: "https://shamendra.xyz",
     siteName: "shamendra.xyz",
     images: [
       {
