@@ -1,10 +1,9 @@
 "use client";
 import { useEffect, useRef } from "react";
 import "../compile.css";
+import { copy, Lang, Copy } from "../content";
 
 const GL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ<>/{}=#*01";
-const ROLES = ["an architect", "a team leader", "an engineer", "an entrepreneur", "an author"];
-const TAPE = ["Ship fast", "→", "Run lean", "→", "Cut waste", "→", "Scale", "→"];
 const LINKS = [
 	["LinkedIn", "https://www.linkedin.com/in/shamendrasiri/"],
 	["GitHub", "https://github.com/ududsha"],
@@ -18,11 +17,11 @@ const CODE = `<b>const</b> siri = {
 siri.ship(); <b>// then make it faster</b>`;
 const rand = () => GL[Math.floor(Math.random() * GL.length)];
 
-function Arch() {
+function Arch({ t }: { t: Copy["arch"] }) {
 	const a = "M72 110 H180 C197 110 197 56 214 56 H302 C315 56 315 100 324 104";
 	const b = "M72 110 H180 C197 110 197 164 214 164 H302 C315 164 315 120 324 116";
 	return (
-		<svg className="full" viewBox="0 0 400 220" role="img" aria-label="Requests flowing from client through a gateway and two services to data">
+		<svg className="full" viewBox="0 0 400 220" role="img" aria-label={t.label}>
 			<g fill="none" stroke="currentColor" strokeWidth="1.5">
 				<rect x="8" y="90" width="64" height="40" />
 				<rect x="100" y="90" width="80" height="40" />
@@ -35,36 +34,35 @@ function Arch() {
 			<circle r="5" fill="#ff4a1c"><animateMotion dur="2.4s" repeatCount="indefinite" path={a} /></circle>
 			<circle r="5" fill="#ff4a1c"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path={b} /></circle>
 			<g fontSize="12" fontWeight="600" fill="currentColor" textAnchor="middle" style={{ paintOrder: "stroke", stroke: "var(--bg)", strokeWidth: 4 }}>
-				<text x="40" y="114">Client</text>
-				<text x="140" y="114">Gateway</text>
-				<text x="258" y="60">Service A</text>
-				<text x="258" y="168">Service B</text>
-				<text x="354" y="122">Data</text>
+				<text x="40" y="114">{t.client}</text>
+				<text x="140" y="114">{t.gateway}</text>
+				<text x="258" y="60">{t.a}</text>
+				<text x="258" y="168">{t.b}</text>
+				<text x="354" y="122">{t.data}</text>
 			</g>
 		</svg>
 	);
 }
 
-const PANELS: [string, string, string, JSX.Element][] = [
-	["Design", "Architect", "I design software architectures. I try to keep the boundaries clear and think about how things can fail before they are built.", <Arch key="a" />],
-	["Lead", "Leader", "I lead engineering teams. I try to give clear direction, keep feedback loops short and leave people room to do their best work.",
-		<div className="grid" data-grid key="g">{Array.from({ length: 48 }, (_, i) => <i key={i} />)}</div>],
-	["Code", "Engineer", "I still write code most weeks, mostly TypeScript and Python, and use AI tools where they are useful.", <pre className="code" data-typer key="c" />],
-	["Build", "Entrepreneur", "I like starting things: finding a real problem, building the smallest useful version and improving it from there.",
-		<svg className="full" viewBox="0 0 400 220" preserveAspectRatio="none" key="m"><path data-mass fill="currentColor" /></svg>],
-	["Write", "Author", "I write books. The latest is The Draft Method. Writing helps me work out what I actually think.",
-		<div className="bookw" key="b"><div className="book"><small>Siri Shamendra</small><b>The<br />Draft<br />Method</b><small>A book</small></div></div>],
-	["Play", "Badminton", "I play badminton most weeks. It is my favourite way to switch off.",
-		<svg className="full" viewBox="0 0 400 220" key="s">
+const machines = (t: Copy): JSX.Element[] => [
+	<Arch t={t.arch} key="a" />,
+	<div className="grid" data-grid key="g">{Array.from({ length: 48 }, (_, i) => <i key={i} />)}</div>,
+	<pre className="code" data-typer key="c" />,
+	<svg className="full" viewBox="0 0 400 220" preserveAspectRatio="none" key="m"><path data-mass fill="currentColor" /></svg>,
+	<div className="bookw" key="b"><div className="book"><small>Siri Shamendra</small><b>The<br />Draft<br />Method</b><small>{t.bookSub}</small></div></div>,
+	<svg className="full" viewBox="0 0 400 220" key="s">
 			<line x1="0" y1="200" x2="400" y2="200" stroke="currentColor" strokeWidth="2" />
 			<rect x="198" y="110" width="4" height="90" fill="currentColor" />
 			<path data-arc d="M30 170 Q200 -60 370 170" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 6" />
 			<g data-sh><circle r="7" fill="currentColor" /><path d="M-4 -5 L-26 -13 Q-29 0 -26 13 L-4 5Z" fill="none" stroke="currentColor" strokeWidth="2" /></g>
-		</svg>],
+		</svg>,
 ];
 
-export function Compile({ fontClass }: { fontClass: string }) {
+export function Compile({ fontClass, lang }: { fontClass: string; lang: Lang }) {
 	const root = useRef<HTMLDivElement>(null);
+	const t = copy[lang];
+	const ROLES = t.roles;
+	const mach = machines(t);
 
 	useEffect(() => {
 		const el = root.current;
@@ -244,7 +242,7 @@ export function Compile({ fontClass }: { fontClass: string }) {
 			timers.forEach((t) => { clearInterval(t); clearTimeout(t); });
 			cleanups.forEach((c) => c());
 		};
-	}, []);
+	}, [ROLES]);
 
 	const letters = (w: string) =>
 		w.split("").map((c, i) => <span className="ch" aria-hidden="true" data-c={c} key={i}>{c}</span>);
@@ -254,9 +252,10 @@ export function Compile({ fontClass }: { fontClass: string }) {
 			<nav className="gut">
 				<a href="#top"><span className="dot" />shamendra.xyz</a>
 				<ul>
-					<li className="x"><a href="#reel">Roles</a></li>
+					<li className="x"><a href="#reel">{t.nav.roles}</a></li>
 					<li className="x"><a href="https://www.linkedin.com/in/shamendrasiri/">LinkedIn</a></li>
-					<li><a href="#contact">Contact</a></li>
+					<li><a href="#contact">{t.nav.contact}</a></li>
+					<li><a href={t.nav.switchHref} hrefLang={t.nav.switchLang} lang={t.nav.switchLang}>{t.nav.switchLabel}</a></li>
 				</ul>
 			</nav>
 
@@ -266,22 +265,22 @@ export function Compile({ fontClass }: { fontClass: string }) {
 					<span className="ln">{letters("Shamendra")}</span>
 				</h1>
 				<div className="sub">
-					<p className="is">Siri is <span className="role" data-role>{ROLES[0]}</span>,<br />who likes to ship often and keep things simple.</p>
-					<p className="about">I design software, lead engineering teams, start things and write books. I care about shipping steadily and keeping systems simple.</p>
+					<p className="is">{t.is} <span className="role" data-role>{ROLES[0]}</span>,<br />{t.tail}</p>
+					<p className="about">{t.about}</p>
 				</div>
 			</header>
 
 			<div className="tape" aria-hidden="true">
-				<div className="tr">{Array.from({ length: 6 }, () => TAPE).flat().map((w, i) => <span key={i}>{w}</span>)}</div>
+				<div className="tr">{Array.from({ length: 6 }, () => t.tape).flat().map((w, i) => <span key={i}>{w}</span>)}</div>
 			</div>
 
 			<section className="reel" id="reel">
 				<div className="pin">
 					<div className="track">
-						{PANELS.map(([h, tg, p, m]) => (
+						{t.panels.map(({ h, tag: tg, text: p }, i) => (
 							<article className="panel" key={h}>
 								<div className="top"><h2 className="cond">{h}</h2><span className="tg">{tg}</span></div>
-								<div className="mach">{m}</div>
+								<div className="mach">{mach[i]}</div>
 								<p>{p}</p>
 							</article>
 						))}
@@ -290,7 +289,7 @@ export function Compile({ fontClass }: { fontClass: string }) {
 			</section>
 
 			<section className="outro gut" id="contact">
-				<h2 className="cond">Let&apos;s<br />build.</h2>
+				<h2 className="cond">{t.outro[0]}<br />{t.outro[1]}</h2>
 				<div className="ls">
 					{LINKS.map(([l, h]) => <a href={h} key={l}>{l} <span>↗</span></a>)}
 				</div>
