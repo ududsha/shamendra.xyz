@@ -1,6 +1,7 @@
 /* Landing page: "Compile" — kinetic editorial type in white, black and vermilion. Scoped to .cmp. */
 .cmp{--bg:#ffffff;--ink:#0d0d0d;--mut:#5b5652;--red:#ff4a1c;--rule:#0d0d0d;--soft:#f3f1ef;--cond:var(--f-cond),"Arial Narrow",sans-serif;--sans:var(--f-sans),system-ui,sans-serif;--mono:var(--f-mono),ui-monospace,monospace;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;color-scheme:light}
 @media (prefers-color-scheme:dark){.cmp{--bg:#120d0b;--ink:#f6efe9;--mut:#b6aaa1;--rule:#3a2c26;--soft:#1f1714;color-scheme:dark}body:has(.cmp){background:#120d0b}}
+body{margin:0}
 body:has(.cmp){background:#fff}
 .cmp *{box-sizing:border-box;min-width:0}
 .cmp a{color:inherit}
