@@ -30,18 +30,17 @@ function Arch() {
 				<rect x="214" y="144" width="88" height="40" />
 				<path d="M324 92 v36 a30 8 0 0 0 60 0 v-36" />
 				<ellipse cx="354" cy="92" rx="30" ry="8" />
-				<path d={a} />
-				<path d={b} />
+				<path d="M72 110 H100 M180 110 C197 110 197 56 214 56 M302 56 C315 56 315 100 324 104 M180 110 C197 110 197 164 214 164 M302 164 C315 164 315 120 324 116" />
 			</g>
-			<g fontSize="12" fontWeight="600" fill="currentColor" textAnchor="middle">
+			<circle r="5" fill="#ff4a1c"><animateMotion dur="2.4s" repeatCount="indefinite" path={a} /></circle>
+			<circle r="5" fill="#ff4a1c"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path={b} /></circle>
+			<g fontSize="12" fontWeight="600" fill="currentColor" textAnchor="middle" style={{ paintOrder: "stroke", stroke: "var(--bg)", strokeWidth: 4 }}>
 				<text x="40" y="114">Client</text>
 				<text x="140" y="114">Gateway</text>
 				<text x="258" y="60">Service A</text>
 				<text x="258" y="168">Service B</text>
 				<text x="354" y="122">Data</text>
 			</g>
-			<circle r="5" fill="#ff4a1c"><animateMotion dur="2.4s" repeatCount="indefinite" path={a} /></circle>
-			<circle r="5" fill="#ff4a1c"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path={b} /></circle>
 		</svg>
 	);
 }

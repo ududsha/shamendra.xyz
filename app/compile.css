@@ -28,12 +28,12 @@ body:has(.cmp){background:#fff}
 .cmp .tape span:nth-child(4n+2){color:var(--red)}
 .cmp .reel{position:relative}
 .cmp .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
-.cmp .track{display:flex;width:max-content;will-change:transform}
-.cmp .panel{width:min(78vw,980px);height:min(86svh,760px);min-height:540px;border-right:2px solid var(--rule);padding:clamp(24px,3vw,44px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:20px}
+.cmp .track{display:flex;flex:none;width:max-content;will-change:transform}
+.cmp .panel{flex:none;width:min(78vw,980px);height:min(86svh,760px);border-right:2px solid var(--rule);padding:clamp(24px,3vw,44px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(14px,2vh,20px)}
 .cmp .panel:nth-child(3n+2){background:var(--red);color:#120d0b}
 .cmp .panel:nth-child(3n+3){background:var(--soft)}
-.cmp .panel .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.cmp .panel h2{margin:0;font-size:clamp(64px,9vw,150px);font-weight:800}
+.cmp .panel .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+.cmp .panel h2{margin:0;font-size:clamp(56px,min(8vw,16vh),140px);font-weight:800}
 .cmp .panel .tg{font:600 15px var(--sans);padding:6px 12px;border:1.5px solid currentColor;border-radius:99px;white-space:nowrap}
 .cmp .panel p{margin:0;max-width:48ch;font-size:17px}
 .cmp .mach{position:relative;border:1.5px solid currentColor;border-radius:4px;overflow:hidden;min-height:200px}
